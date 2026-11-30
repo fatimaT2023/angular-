@@ -1,0 +1,26 @@
+.products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px;
+}
+
+.summary {
+  text-align: center;
+}
+
+.summary button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #dd0031;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.summary button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

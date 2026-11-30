@@ -1,0 +1,15 @@
+<h1>Categories</h1>
+
+@if (isLoading) {
+  <p class="loading">⏳ Loading categories...</p>
+} @else {
+  <div class="grid">
+    @for (c of categories; track c.id) {
+      <div class="card">
+        <div class="icon">{{ c.icon }}</div>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.description }}</p>
+      </div>
+    }
+  </div>
+}

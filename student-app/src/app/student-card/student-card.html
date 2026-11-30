@@ -1,0 +1,36 @@
+<div class="card">
+  <!-- Property binding [ ] -->
+  <img [src]="photo" [alt]="name">
+
+  <!-- Interpolation {{ }} -->
+  <h2>{{ name }}</h2>
+  <p class="major">{{ major }}</p>
+
+  <!-- Event binding ( ) + Property binding [ ] + Class binding -->
+  <div class="grade-box">
+    <button (click)="decreaseGrade()" [disabled]="grade === 0">−</button>
+    <span [class.high]="grade >= 50" [class.low]="grade < 50">{{ grade }}</span>
+    <button (click)="increaseGrade()" [disabled]="grade === 100">+</button>
+  </div>
+
+  <!-- Interpolation with expressions -->
+  <p>Letters in name: {{ name.length }}</p>
+  <p>Status: {{ grade >= 50 ? 'Passed ✅' : 'Failed ❌' }}</p>
+
+  <button class="present-btn" [class.present]="isPresent" (click)="togglePresent()">
+    {{ isPresent ? 'Present ✔' : 'Mark present' }}
+  </button>
+
+  <!-- Template reference #ref + (keyup.enter) -->
+  <div class="edit">
+    <label>New major (press Enter):</label>
+    <input #majorBox (keyup.enter)="changeMajor(majorBox.value)">
+  </div>
+
+  <!-- Two-way binding [( )] -->
+  <div class="edit">
+    <label>Edit name:</label>
+    <input [(ngModel)]="name" placeholder="Type a name">
+    <button class="reset-btn" (click)="resetName()">Reset name</button>
+  </div>
+</div>
