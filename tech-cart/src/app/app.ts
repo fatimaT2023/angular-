@@ -1,17 +1,11 @@
 import { Component } from '@angular/core';
-import { NgClass, NgStyle } from '@angular/common';
+import { Navbar } from './navbar/navbar';
+import { ProductList } from './product-list/product-list';
 
 @Component({
   selector: 'app-root',
-  imports: [NgClass, NgStyle],
+  imports: [Navbar, ProductList],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.css'
 })
-export class App {
-  role = 'admin';
-
-  products = [
-    { name: 'MacBook Pro', price: 75.99, inStock: true },
-    { name: 'iPad Air', price: 18, inStock: false },
-  ];
-}
+export class App {}

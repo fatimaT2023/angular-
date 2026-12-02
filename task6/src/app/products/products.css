@@ -30,3 +30,44 @@
   border-radius: 6px;
   text-decoration: none;
 }
+.delete {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.header { display: flex; justify-content: space-between; align-items: center; }
+
+.add-btn {
+  background: #2e7d32;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.details-btn {
+  display: block;
+  text-align: center;
+  background: #1976d2;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.delete-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

@@ -4,10 +4,11 @@
 
     <div>
       <h1>{{ product.name }}</h1>
+      <p>{{ product.description }}</p>
       <p>Price: ${{ product.price }}</p>
       <p>Category: {{ product.category }}</p>
 
-      @if (product.inStock) {
+      @if (product.isAvailable) {
         <p class="in">In Stock</p>
       } @else {
         <p class="out">Out of Stock</p>

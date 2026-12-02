@@ -1,4 +1,7 @@
-<h1>Products</h1>
+<div class="header">
+  <h1>Products</h1>
+  <a routerLink="/add-product" class="add-btn">+ Add Product</a>
+</div>
 
 <div class="grid">
   @for (p of products; track p.id) {
@@ -9,7 +12,7 @@
       <p>Price: ${{ p.price }}</p>
       <p>Category: {{ p.category }}</p>
 
-      @if (p.inStock) {
+      @if (p.isAvailable) {
         <p class="in">In Stock</p>
       } @else {
         <p class="out">Out of Stock</p>
@@ -19,7 +22,10 @@
         <p class="discount">Discount: {{ p.discount }}%</p>
       }
 
-      <a [routerLink]="['/products', p.id]">View Details</a>
+      <a [routerLink]="['/products', p.id]" class="details-btn">View Details</a>
+      <button class="delete-btn" (click)="onDelete(p.id)">Delete</button>
     </div>
+  } @empty {
+    <p>No products available.</p>
   }
 </div>

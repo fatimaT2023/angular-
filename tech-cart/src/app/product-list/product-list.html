@@ -1,1 +1,21 @@
-<p>product-list works!</p>
+<h2 class="title">Our Products</h2>
+
+<div class="grid">
+  @for (p of products; track p.id) {
+    <div class="card">
+      <span class="category">{{ p.category }}</span>
+      <h3>{{ p.name }}</h3>
+      <p class="price">{{ p.price }}$</p>
+
+      @if (p.inStock) {
+        <span class="stock in">In Stock</span>
+      } @else {
+        <span class="stock out">Out of Stock</span>
+      }
+
+      <button class="delete" (click)="onDelete(p.id)">🗑️ Delete</button>
+    </div>
+  } @empty {
+    <p class="empty">No products left.</p>
+  }
+</div>

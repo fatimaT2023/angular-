@@ -7,10 +7,11 @@ import { Products } from './products/products';
 import { Categories } from './categories/categories';
 import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
-
+import { FormsModule } from '@angular/forms';
+import { AddProduct } from './add-product/add-product'; // 🆕 فوق مع الـ imports
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, NotFound],
-  imports: [BrowserModule, AppRoutingModule],
+  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct],
+  imports: [BrowserModule, AppRoutingModule, FormsModule, FormsModule], // 🆕 FormsModule مضافة هنا
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
 })

@@ -1,32 +1,30 @@
-<!-- 1. Hero: logo + store name + welcome message + description + links -->
+<!-- Hero -->
 <section class="hero">
-  <div class="logo">⚡</div>
-  <h1>Electro<span>Shop</span></h1>
-  <h2>Welcome to ElectroShop!</h2>
-  <p class="description">
-    Your one-stop shop for the latest electronics. From laptops and smartphones
-    to headphones and smart devices, we bring you top brands at the best prices
-    with fast delivery and trusted warranty.
-  </p>
-
-  <div class="buttons">
-    <a routerLink="/products" class="btn primary">🛍️ Shop Products</a>
-    <a routerLink="/categories" class="btn secondary">🗂️ Browse Categories</a>
-  </div>
+  <h1>⚡ ElectroShop</h1>
+  <p>Your one-stop shop for the latest electronics.</p>
+  <a routerLink="/products" class="btn">Shop Now</a>
 </section>
 
-->
-<section class="offers">
-  <h2 class="section-title">🔥 Special Offers</h2>
+<!-- Section 8: Overview banner -->
+<section class="overview">
+  <h2>ELECTROSHOP OVERVIEW</h2>
+  <p>
+    <b>{{ totalProducts }}</b> Total Products |
+    <b>{{ availableProducts }}</b> Available Products
+  </p>
+</section>
 
-  <div class="offers-grid">
-    @for (offer of offers; track offer.title) {
-      <div class="offer-card">
-        <span class="discount">-{{ offer.discount }}%</span>
-        <div class="offer-icon">{{ offer.icon }}</div>
-        <h3>{{ offer.title }}</h3>
-        <p>{{ offer.text }}</p>
-        <a routerLink="/products" class="offer-link">Shop now ➡️</a>
+<!-- Section 5C: Featured Products -->
+<section>
+  <h2>Featured Products</h2>
+
+  <div class="featured">
+    @for (p of featuredProducts; track p.id) {
+      <div class="f-card">
+        <img [src]="p.image" [alt]="p.name">
+        <h3>{{ p.name }}</h3>
+        <p class="price">${{ p.price }}</p>
+        <a [routerLink]="['/products', p.id]">View Details</a>
       </div>
     }
   </div>

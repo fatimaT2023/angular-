@@ -1,15 +1,5 @@
-@for (p of products; track p.name) {
-  <div class="card">
-    <h3>{{ p.name }}</h3>
-    <p [ngStyle]="{ color: 'orange' }">{{ p.price }}$</p>
+<app-navbar />
 
-    @if (p.inStock) {
-      <span [ngStyle]="{ background: 'green' }">In Stock</span>
-    } @else {
-      <span [ngStyle]="{ background: 'red' }">Out of Stock</span>
-    }
-  </div>
-}
-
-
-
+<main style="padding: 30px;">
+  <app-product-list />
+</main>
