@@ -1,5 +1,130 @@
-<app-navbar />
+<div style="display: flex; gap: 100px">
+  <div>
+    <h2>UpperCasePipe</h2>
+    <p>{{ studentName | uppercase }}</p>
+    <p>{{ course | uppercase }}</p>
 
-<main style="padding: 30px;">
-  <app-product-list />
-</main>
+  </div>
+  <div>
+    <h2>LowerCasePipe</h2>
+    <p>{{ email | lowercase }}</p>
+    <p>{{ 'WELCOME TO ANGULAR' | lowercase }}</p>
+  </div>
+  <div>
+    <h2>TitleCasePipe</h2>
+
+    <p>{{ 'WELCOME to angular COURSE' | titlecase }}</p>
+
+  </div>
+
+</div>
+
+
+<div style="display: flex; gap: 175px">
+  <div>
+    <h2>Currancy Pipes</h2>
+    <p>{{ fees | currency:'USD' }}</p>
+    <p>{{ fees | currency:'JOD' }}</p>
+    <p>{{ salary | currency:'USD':'symbol' }}</p>
+    <p>{{ salary | currency:'USD':'code' }}</p>
+  </div>
+  <div>
+    <h2>Currancy & Decimal Pipes</h2>
+
+    <p>{{ bookPrice | currency:'JOD':'code':'1.2-2' }}</p>
+    <p>{{ bookPrice | currency:'EUR':'symbol':'1.3-3' }}</p>
+  </div>
+</div>
+
+
+
+<h2>Decimal Pipes</h2>
+<div style="display: flex; gap: 100px">
+  <div>
+    <p>{{ average | number:'1.1-1' }}</p>
+    <p>{{ average | number:'1.2-2' }}</p>
+    <p>{{ average | number:'1.3-3' }}</p>
+    <p>{{ average | number:'1.0-0' }}</p>
+  </div>
+  <div>
+    <p>{{ grade | number:'1.2-4' }}</p>
+    <p>{{ average | number:'1.2-4' }}</p>
+    <p>{{ 95 | number:'1.2-4' }}</p>
+  </div>
+  <div>
+    <p>{{ studentId | number:'3.0-0' }}</p>
+    <p>{{ studentId | number:'4.0-0' }}</p>
+    <p>{{ studentId | number:'5.0-0' }}</p>
+  </div>
+
+</div>
+
+<h2>Percent Pipes</h2>
+<div style="display: flex; gap: 100px">
+  <div>
+    <p>Attendance: {{ attendance | percent }}</p>
+    <p>Success Rate: {{ successRate | percent }}</p>
+    <p>Discount: {{ discount | percent }}</p>
+    <p>Progress: {{ progress | percent }}</p>
+  </div>
+  <div>
+    <p>{{ successRate | percent:'1.1-1' }}</p>
+    <p>{{ successRate | percent:'1.2-2' }}</p>
+    <p>{{ successRate | percent:'1.3-3' }}</p>
+  </div>
+  <div>
+    <p>{{ 45 / 50 | percent }}</p>
+    <p>{{ 18 / 20 | percent }}</p>
+    <p>{{ 75 / 100 | percent }}</p>
+    <p>{{ 120 / 100 | percent }}</p>
+  </div>
+</div>
+
+<h2>Slice Pipes</h2>
+<div style="display: flex; gap: 100px">
+  <div>
+    <p>{{ students | slice:0:2 }}</p>
+    <p>{{ students | slice:1:4 }}</p>
+    <p>{{ students | slice:2:5 }}</p>
+  </div>
+  <div>
+    <p>{{ students | slice:2 }}</p>
+    <p>{{ students | slice:4 }}</p>
+    <p>{{ students | slice:0 }}</p>
+  </div>
+  <div>
+    <p>{{ students | slice:-1 }}</p>
+    <p>{{ students | slice:-2 }}</p>
+    <p>{{ students | slice:-3:-1 }}</p>
+    <p>{{ students | slice:0:-1 }}</p>
+  </div>
+  <div>
+    <p>{{ description | slice:0:8 }}</p>
+    <p>{{ description | slice:9:16 }}</p>
+    <p>{{ description | slice:-11 }}</p>
+    <p>{{ description | slice:0:16 }}...</p>
+  </div>
+</div>
+
+<h2>for loops</h2>
+<div style="display: flex; gap: 100px">
+  <div>
+    @for (student of students | slice:0:3; track student) {
+
+    <p>{{ student }}</p>
+
+    }
+  </div>
+  <div>
+    @for (student of students | slice:-2; track student) {
+
+    <p>{{ student }}</p>
+
+    }
+  </div>
+</div>
+
+<h2>Chaining Pipes</h2>
+<p>{{ course | uppercase | slice:0:7 }}</p>
+<p>{{ description | slice:0:16 | lowercase }}</p>
+<p>{{ salary | currency:'USD':'code' | lowercase }}</p>
