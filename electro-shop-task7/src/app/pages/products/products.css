@@ -1,0 +1,123 @@
+.page-title {
+  text-align: center;
+  margin: 30px 0 20px;
+  color: #0f172a;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 0 32px 40px;
+}
+
+.product-card {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  margin: 12px 0 4px;
+  font-size: 1.05rem;
+}
+
+.category {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.description {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ===== ngClass: حالة التوفّر ===== */
+.available-card {
+  border-color: #bbf7d0;
+}
+
+.unavailable {
+  opacity: 0.55;
+  filter: grayscale(70%);
+}
+
+/* ===== ngClass: تمييز المنتجات اللي عليها خصم ===== */
+.has-discount {
+  border-color: #fdba74;
+  background: #fffbeb;
+}
+
+/* ===== ليبل العرض (لونه من ngStyle) ===== */
+.offer-label {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+/* ===== ngClass: مستويات الخصم ===== */
+.discount-badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.discount-none { background: #e2e8f0; color: #475569; }
+.discount-low  { background: #ffedd5; color: #c2410c; }
+.discount-high { background: #fee2e2; color: #b91c1c; }
+
+/* ===== Availability ===== */
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.available { background: #dcfce7; color: #15803d; }
+.out       { background: #fee2e2; color: #b91c1c; }
+
+.details-btn {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.details-btn:hover {
+  background: #1e3a8a;
+}

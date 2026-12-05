@@ -1,0 +1,66 @@
+<div class="details-page">
+
+  @if (product) {
+    <div class="details-card">
+
+      <img [src]="product.image" [alt]="product.name">
+
+      <div class="info">
+        <span class="category">{{ product.category | titlecase }}</span>
+        <h1>{{ product.name | titlecase }}</h1>
+
+      
+        <p class="description">
+          @if (showFullDescription) {
+            {{ product.description }}
+          } @else {
+            {{ product.description | slice:0:60 }}...
+          }
+        </p>
+        <button class="link-btn" (click)="toggleDescription()">
+          {{ showFullDescription ? 'Show less' : 'Read more' }}
+        </button>
+
+    
+       <table class="price-table">
+  <tbody>
+    <tr>
+      <td>Original Price</td>
+      <td [class.old-price]="product.discount > 0">
+        {{ product.price | currency:'JOD' }}
+      </td>
+    </tr>
+    <tr>
+      <td>Discount</td>
+      <td>{{ product.discount | percent }}</td>
+    </tr>
+    <tr>
+      <td>You Save</td>
+      <td>JOD {{ savedAmount | number:'1.2-2' }}</td>
+    </tr>
+    <tr class="final-row">
+      <td>Final Price</td>
+      <td>{{ finalPrice | currency:'JOD' }}</td>
+    </tr>
+  </tbody>
+</table>
+        @if (product.isAvailable) {
+          <span class="status available">✔ Available</span>
+        } @else {
+          <span class="status out">✖ Out of Stock</span>
+        }
+
+        <p class="product-id">Product ID: #{{ product.id }}</p>
+
+        <a routerLink="/products" class="back-btn">← Back to Products</a>
+      </div>
+    </div>
+
+  } @else {
+    <div class="not-found">
+      <h2>Product not found 😕</h2>
+      <a routerLink="/products" class="back-btn">← Back to Products</a>
+    </div>
+  }
+
+</div>

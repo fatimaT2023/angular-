@@ -1,0 +1,42 @@
+<section class="hero">
+  <h1>{{ welcomeTitle | titlecase }}</h1>
+  <p>
+    Your one-stop shop for laptops, smartphones, gaming gear, accessories
+    and home appliances, at the best prices in Jordan.
+  </p>
+  <a routerLink="/products" class="hero-btn">Shop Now</a>
+</section>
+
+<section class="stats">
+  <div class="stat-box">
+    <span class="stat-number">{{ totalProducts }}</span>
+    <span class="stat-label">Total Products</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-number">{{ availableProducts }}</span>
+    <span class="stat-label">Available</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-number">{{ discountedProducts }}</span>
+    <span class="stat-label">On Discount</span>
+  </div>
+</section>
+
+<section class="featured">
+  <h2>Featured Products</h2>
+
+  <div class="featured-grid">
+    @for (product of products | slice:0:4; track product.id) {
+      <div class="featured-card">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name | titlecase }}</h3>
+        <p class="price">{{ product.price | currency:'JOD' }}</p>
+        <p class="discount">Discount: {{ product.discount | percent }}</p>
+
+        <a class="details-btn" [routerLink]="['/product-details', product.id]">
+          View Details
+        </a>
+      </div>
+    }
+  </div>
+</section>
