@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product';
 
@@ -10,22 +10,31 @@ import { Product } from '../../models/product';
 })
 export class Home implements OnInit {
 
-  welcomeTitle = 'welcome to electroshop';  
+  welcomeTitle = 'welcome to electroshop';
 
   products: Product[] = [];
-
 
   totalProducts = 0;
   availableProducts = 0;
   discountedProducts = 0;
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    private cdr: ChangeDetectorRef          // 👈 جديد
+  ) {}
 
   ngOnInit(): void {
-    this.products = this.productService.getProducts();
+    this.productService.getProducts().subscribe(res => {
 
-    this.totalProducts = this.products.length;
-    this.availableProducts = this.products.filter(p => p.isAvailable).length;
-    this.discountedProducts = this.products.filter(p => p.discount > 0).length;
+      this.products = res.products.filter(p =>
+        this.productService.electronicCategories.includes(p.category)
+      );
+
+      this.totalProducts = this.products.length;
+      this.availableProducts = this.products.filter(p => p.stock > 0).length;
+      this.discountedProducts = this.products.filter(p => p.discountPercentage > 0).length;
+
+      this.cdr.detectChanges();             // 👈 جديد: بالآخر بعد ما كلشي تعبّى
+    });
   }
 }

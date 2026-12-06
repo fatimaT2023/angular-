@@ -1,65 +1,105 @@
 <div class="details-page">
 
-  @if (product) {
+  @if (isLoading) {
+    <p class="loading">Loading product... ⏳</p>
+
+  } @else if (notFound || !product) {
+    <div class="not-found">
+      <h2>Product not found 😕</h2>
+      <a routerLink="/products" class="back-btn">← Back to Products</a>
+    </div>
+
+  } @else {
     <div class="details-card">
 
-      <img [src]="product.image" [alt]="product.name">
+      <img [src]="product.thumbnail" [alt]="product.title">
 
       <div class="info">
         <span class="category">{{ product.category | titlecase }}</span>
-        <h1>{{ product.name | titlecase }}</h1>
+        <h1>{{ product.title }}</h1>
 
-      
+        @if (product.brand) {
+          <p class="brand">Brand: <strong>{{ product.brand }}</strong></p>
+        }
+
+        <p class="rating">⭐ {{ product.rating | number:'1.1-1' }} / 5</p>
+
+        <!-- الوصف -->
         <p class="description">
           @if (showFullDescription) {
             {{ product.description }}
           } @else {
-            {{ product.description | slice:0:60 }}...
+            {{ product.description | slice:0:80 }}...
           }
         </p>
         <button class="link-btn" (click)="toggleDescription()">
           {{ showFullDescription ? 'Show less' : 'Read more' }}
         </button>
 
-    
-       <table class="price-table">
-  <tbody>
-    <tr>
-      <td>Original Price</td>
-      <td [class.old-price]="product.discount > 0">
-        {{ product.price | currency:'JOD' }}
-      </td>
-    </tr>
-    <tr>
-      <td>Discount</td>
-      <td>{{ product.discount | percent }}</td>
-    </tr>
-    <tr>
-      <td>You Save</td>
-      <td>JOD {{ savedAmount | number:'1.2-2' }}</td>
-    </tr>
-    <tr class="final-row">
-      <td>Final Price</td>
-      <td>{{ finalPrice | currency:'JOD' }}</td>
-    </tr>
-  </tbody>
-</table>
-        @if (product.isAvailable) {
-          <span class="status available">✔ Available</span>
+        <!-- الأسعار (ما تنسي الـ tbody 😉) -->
+        <table class="price-table">
+          <tbody>
+            <tr>
+              <td>Original Price</td>
+              <td [class.old-price]="product.discountPercentage > 0">
+                {{ product.price | currency:'USD' }}
+              </td>
+            </tr>
+            @if (product.discountPercentage > 0) {
+              <tr>
+                <td>Discount</td>
+                <td>{{ product.discountPercentage / 100 | percent }}</td>
+              </tr>
+              <tr>
+                <td>You Save</td>
+                <td>{{ savedAmount | currency:'USD' }}</td>
+              </tr>
+            }
+            <tr class="final-row">
+              <td>Final Price</td>
+              <td>{{ finalPrice | currency:'USD' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- المخزون -->
+        @if (product.stock > 0) {
+          <span class="status available">✔ In Stock ({{ product.stock }} items)</span>
         } @else {
           <span class="status out">✖ Out of Stock</span>
         }
 
-        <p class="product-id">Product ID: #{{ product.id }}</p>
+        <!-- 🔧 المواصفات التقنية -->
+        <h3 class="specs-title">Technical Specifications</h3>
+        <table class="specs-table">
+          <tbody>
+            @if (product.weight) {
+              <tr><td>Weight</td><td>{{ product.weight }} g</td></tr>
+            }
+            @if (product.dimensions) {
+              <tr>
+                <td>Dimensions</td>
+                <td>
+                  {{ product.dimensions.width }} ×
+                  {{ product.dimensions.height }} ×
+                  {{ product.dimensions.depth }} cm
+                </td>
+              </tr>
+            }
+            @if (product.warrantyInformation) {
+              <tr><td>Warranty</td><td>{{ product.warrantyInformation }}</td></tr>
+            }
+            @if (product.shippingInformation) {
+              <tr><td>Shipping</td><td>{{ product.shippingInformation }}</td></tr>
+            }
+            @if (product.availabilityStatus) {
+              <tr><td>Availability</td><td>{{ product.availabilityStatus }}</td></tr>
+            }
+          </tbody>
+        </table>
 
         <a routerLink="/products" class="back-btn">← Back to Products</a>
       </div>
-    </div>
-
-  } @else {
-    <div class="not-found">
-      <h2>Product not found 😕</h2>
-      <a routerLink="/products" class="back-btn">← Back to Products</a>
     </div>
   }
 

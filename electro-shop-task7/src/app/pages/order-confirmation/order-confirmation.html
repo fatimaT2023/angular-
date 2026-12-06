@@ -1,0 +1,36 @@
+<div class="confirm-page">
+  @if (order) {
+    <div class="confirm-box">
+      <div class="icon">✅</div>
+      <h1>Thank you, {{ order.customer.name | titlecase }}!</h1>
+      <p class="subtitle">Your order has been placed successfully.</p>
+
+      <p class="order-id">Order ID: <strong>#{{ order.orderId }}</strong></p>
+
+      <table>
+        <tbody>
+          @for (item of order.items; track item.product.id) {
+            <tr>
+              <td>{{ item.product.title }}</td>
+              <td>× {{ item.quantity }}</td>
+            </tr>
+          }
+          <tr class="total-row">
+            <td>Total Amount</td>
+            <td>{{ order.total | currency:'USD' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="address">📦 Delivering to: <strong>{{ order.customer.address }}</strong></p>
+
+      <a routerLink="/products" class="btn">Continue Shopping</a>
+    </div>
+
+  } @else {
+    <div class="confirm-box">
+      <p>No order found.</p>
+      <a routerLink="/products" class="btn">Browse Products</a>
+    </div>
+  }
+</div>

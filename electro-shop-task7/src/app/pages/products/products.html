@@ -1,53 +1,48 @@
-<h2 class="page-title">Our Products</h2>
+<h2 class="page-title">Electronics</h2>
 
 <div class="products-grid">
   @for (product of products; track product.id) {
 
     <div class="product-card"
          [ngClass]="{
-           'available-card': product.isAvailable,
-           'unavailable': !product.isAvailable,
-           'has-discount': product.discount > 0
+           'unavailable': product.stock === 0,
+           'has-discount': product.discountPercentage > 0
          }">
 
-      <img [src]="product.image" [alt]="product.name">
+      <img [src]="product.thumbnail" [alt]="product.title">
 
-      @if (product.discount > 0) {
-        <span class="offer-label"
-              [ngStyle]="{
-                'background-color': product.discount >= 0.25 ? '#dc2626' : '#f97316',
-                'font-size': product.discount >= 0.3 ? '1rem' : '0.85rem'
-              }">
-          🔥 Special Offer - {{ product.discount | percent }}
+      @if (product.discountPercentage > 0) {
+        <span class="offer-label">
+          -{{ product.discountPercentage / 100 | percent }}
         </span>
       }
 
-      <h3>{{ product.name | uppercase }}</h3>
-      <p class="category">{{ product.category | titlecase }}</p>
-      <p class="description">{{ product.description | slice:0:50 }}...</p>
+      <h3>{{ product.title }}</h3>
 
-      <p class="price">{{ product.price | currency:'JOD' }}</p>
-      <p>Price (number): {{ product.price | number:'1.2-2' }}</p>
-
-      <p>Discount:
-        <span class="discount-badge"
-              [ngClass]="{
-                'discount-none': product.discount === 0,
-                'discount-low': product.discount > 0 && product.discount < 0.2,
-                'discount-high': product.discount >= 0.2
-              }">
-          {{ product.discount | percent }}
-        </span>
+      <p class="category">
+        {{ product.category | titlecase }}
+        @if (product.brand) {
+          · <strong>{{ product.brand }}</strong>
+        }
       </p>
 
-      @if (product.isAvailable) {
-        <span class="status available">Available</span>
+      <p class="rating">⭐ {{ product.rating | number:'1.1-1' }} / 5</p>
+
+      <p class="price">{{ product.price | currency:'USD' }}</p>
+
+      @if (product.stock > 0) {
+        <span class="status available">In Stock</span>
       } @else {
         <span class="status out">Out of Stock</span>
       }
+      @if (product.stock > 0) {
+        <button class="add-to-cart-btn" (click)="addToCart(product)">
+          Add to Cart
+        </button>
+      }
       <a class="details-btn" [routerLink]="['/product-details', product.id]">
-          View Details
-        </a>
+        View Details
+      </a>
     </div>
   }
 </div>

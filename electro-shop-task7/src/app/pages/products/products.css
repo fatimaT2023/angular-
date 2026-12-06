@@ -121,3 +121,24 @@
 .details-btn:hover {
   background: #1e3a8a;
 }
+
+.rating {
+  color: #ca8a04;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.add-to-cart-btn{
+  width: 100%;
+  margin-top: 12px;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.add-to-cart-btn:hover {
+  background: #15803d;
+}

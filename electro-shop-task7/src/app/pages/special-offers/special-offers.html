@@ -5,36 +5,35 @@
 
 <div class="offers-page">
 
-  @if (offers.length === 0) {
+  @if (isLoading) {
+    <p class="count">Loading offers... ⏳</p>
+
+  } @else if (offers.length === 0) {
     <div class="no-offers">
       <h2>No offers available right now 😕</h2>
-      <p>Check back soon for new deals!</p>
       <a routerLink="/products" class="btn">Browse Products</a>
     </div>
-  } @else {
 
-    <p class="count">
-      Showing {{ (offers | slice:0:6).length }} of {{ offers.length }} offers
-    </p>
+  } @else {
+    <p class="count">{{ offers.length }} offers available</p>
 
     <div class="offers-grid">
-      @for (product of offers | slice:0:6; track product.id) {
+      @for (product of offers; track product.id) {
         <div class="offer-card">
 
-          <span class="badge">-{{ product.discount | percent }}</span>
+          <span class="badge">-{{ product.discountPercentage / 100 | percent }}</span>
 
-          <img [src]="product.image" [alt]="product.name">
-
-          <h3>{{ product.name | titlecase }}</h3>
+          <img [src]="product.thumbnail" [alt]="product.title">
+          <h3>{{ product.title }}</h3>
           <p class="category">{{ product.category | titlecase }}</p>
 
           <div class="prices">
-            <span class="old">{{ product.price | currency:'JOD' }}</span>
-            <span class="final">{{ getFinalPrice(product) | currency:'JOD' }}</span>
+            <span class="old">{{ product.price | currency:'USD' }}</span>
+            <span class="final">{{ getFinalPrice(product) | currency:'USD' }}</span>
           </div>
 
           <p class="save">
-            You save {{ product.price - getFinalPrice(product) | currency:'JOD' }}
+            You save {{ product.price - getFinalPrice(product) | currency:'USD' }}
           </p>
 
           <a class="btn" [routerLink]="['/product-details', product.id]">View Details</a>

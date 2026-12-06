@@ -26,17 +26,18 @@
   <h2>Featured Products</h2>
 
   <div class="featured-grid">
-    @for (product of products | slice:0:4; track product.id) {
-      <div class="featured-card">
-        <img [src]="product.image" [alt]="product.name">
-        <h3>{{ product.name | titlecase }}</h3>
-        <p class="price">{{ product.price | currency:'JOD' }}</p>
-        <p class="discount">Discount: {{ product.discount | percent }}</p>
+   @for (product of products | slice:0:4; track product.id) {
+  <div class="featured-card">
+    <img [src]="product.thumbnail" [alt]="product.title">
+    <h3>{{ product.title }}</h3>
+    <p class="price">{{ product.price | currency:'USD' }}</p>
+    <p class="discount">Discount: {{ product.discountPercentage / 100 | percent }}</p>
 
-        <a class="details-btn" [routerLink]="['/product-details', product.id]">
-          View Details
-        </a>
-      </div>
-    }
+    <a class="details-btn" [routerLink]="['/product-details', product.id]">
+      View Details
+    </a>
+  </div>
+}
+
   </div>
 </section>

@@ -1,0 +1,76 @@
+<div class="checkout-page">
+  <h1>Checkout</h1>
+
+  @if (cartService.items.length === 0) {
+    <div class="empty">
+      <p>Your cart is empty 😕</p>
+      <a routerLink="/products" class="btn">Browse Products</a>
+    </div>
+
+  } @else {
+    <div class="checkout-grid">
+
+      <!-- 📝 الفورم -->
+      <form #orderForm="ngForm" (ngSubmit)="placeOrder(orderForm)" class="form-box">
+        <h2>Delivery Information</h2>
+
+        <label>Customer Name</label>
+        <input type="text" name="name" [(ngModel)]="customer.name"
+               #name="ngModel" required minlength="3">
+        @if (name.invalid && name.touched) {
+          <small class="error">Name is required (at least 3 letters)</small>
+        }
+
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="customer.email"
+               #email="ngModel" required email>
+        @if (email.invalid && email.touched) {
+          <small class="error">Please enter a valid email</small>
+        }
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" [(ngModel)]="customer.phone"
+               #phone="ngModel" required pattern="07[0-9]{8}">
+        @if (phone.invalid && phone.touched) {
+          <small class="error">Phone must be 10 digits and start with 07</small>
+        }
+
+        <label>Delivery Address</label>
+        <textarea name="address" rows="3" [(ngModel)]="customer.address"
+                  #address="ngModel" required></textarea>
+        @if (address.invalid && address.touched) {
+          <small class="error">Address is required</small>
+        }
+
+        @if (errorMessage) {
+          <p class="error-box">{{ errorMessage }}</p>
+        }
+
+        <button type="submit" class="submit-btn"
+                [disabled]="orderForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Placing order...' : 'Place Order' }}
+        </button>
+      </form>
+
+      <!-- 🧾 ملخص الطلب -->
+      <div class="summary-box">
+        <h2>Order Summary</h2>
+        <table>
+          <tbody>
+            @for (item of cartService.items; track item.product.id) {
+              <tr>
+                <td>{{ item.product.title }} × {{ item.quantity }}</td>
+                <td>{{ cartService.getSubtotal(item) | currency:'USD' }}</td>
+              </tr>
+            }
+            <tr class="total-row">
+              <td>Total Price</td>
+              <td>{{ cartService.getTotal() | currency:'USD' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  }
+</div>

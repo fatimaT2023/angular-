@@ -7,7 +7,9 @@ import { Categories } from './pages/categories/categories';
 import { ProductDetails } from './pages/product-details/product-details';
 import { SpecialOffers } from './pages/special-offers/special-offers';
 import { NotFound } from './pages/not-found/not-found';
-
+import { Cart } from './pages/cart/cart';
+import { Checkout } from './pages/checkout/checkout';
+import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -16,7 +18,10 @@ const routes: Routes = [
   { path: 'categories', component: Categories },
   { path: 'product-details/:id', component: ProductDetails },
   { path: 'special-offers', component: SpecialOffers },
-  { path: '**', component: NotFound }
+  { path: 'cart', component: Cart },   
+ { path: 'checkout', component:   Checkout },
+{ path: 'order-confirmation', component: OrderConfirmation },   
+  { path: '**', component: NotFound }       
 ];
 
 @NgModule({

@@ -11,18 +11,22 @@ import { Product } from '../../models/product';
 export class SpecialOffers implements OnInit {
 
   offers: Product[] = [];
+  isLoading = true;
 
   constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-    this.offers = this.productService
-      .getProducts()
-      .filter(p => p.discount > 0)                 // 1️⃣ بس اللي عليها خصم
-      .sort((a, b) => b.discount - a.discount);    // 2️⃣ الأكبر خصماً أولاً
+    this.productService.getProducts().subscribe(res => {
+      this.offers = res.products
+        .filter(p => this.productService.electronicCategories.includes(p.category)) // 1️⃣ إلكترونيات
+        .filter(p => p.discountPercentage > 0)                                      // 2️⃣ عليها خصم
+        .sort((a, b) => b.discountPercentage - a.discountPercentage);               // 3️⃣ الأكبر أولاً
+
+      this.isLoading = false;
+    });
   }
 
-
   getFinalPrice(product: Product): number {
-    return product.price * (1 - product.discount);
+    return product.price * (1 - product.discountPercentage / 100);
   }
 }

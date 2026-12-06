@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product';
 
-type Category = Product['category'];
-
 @Component({
   selector: 'app-categories',
   standalone: false,
@@ -12,27 +10,40 @@ type Category = Product['category'];
 })
 export class Categories implements OnInit {
 
-  products: Product[] = [];
-  categories: Category[] = [];
-  selectedCategory: Category = 'laptops';   // 👈 الكاتيجوري المختارة بالبداية
+  categories: string[] = [];
+  selectedCategory = 'laptops';
+  products: Product[] = [];          // 👈 منتجات الكاتيجوري المختارة بس
+  counts: any = {};                  // 👈 عدد المنتجات بكل كاتيجوري
+  isLoading = false;
 
   constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-    this.products = this.productService.getProducts();
+    this.categories = this.productService.electronicCategories;
 
-    this.categories = [...new Set(this.products.map(p => p.category))];
+    // 1️⃣ جيب العدد لكل كاتيجوري
+    for (let category of this.categories) {
+      this.productService.getProductsByCategory(category).subscribe(res => {
+        this.counts[category] = res.total;
+      });
+    }
+
+    // 2️⃣ اعرض منتجات أول كاتيجوري
+    this.loadProducts(this.selectedCategory);
   }
 
-  selectCategory(category: Category): void {
+  // لما المستخدمة تضغط على كاتيجوري
+  selectCategory(category: string): void {
     this.selectedCategory = category;
+    this.loadProducts(category);
   }
 
-  getCount(category: Category): number {
-    return this.products.filter(p => p.category === category).length;
-  }
-
-  get filteredProducts(): Product[] {
-    return this.products.filter(p => p.category === this.selectedCategory);
+  // 🌐 طلب API لمنتجات كاتيجوري وحدة
+  loadProducts(category: string): void {
+    this.isLoading = true;
+    this.productService.getProductsByCategory(category).subscribe(res => {
+      this.products = res.products;
+      this.isLoading = false;
+    });
   }
 }

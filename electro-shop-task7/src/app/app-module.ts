@@ -9,11 +9,32 @@ import { ProductDetails } from './pages/product-details/product-details';
 import { SpecialOffers } from './pages/special-offers/special-offers';
 import { NotFound } from './pages/not-found/not-found';
 import { Navbar } from './components/navbar/navbar';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { Cart } from './pages/cart/cart';
+import { Checkout } from './pages/checkout/checkout';
+import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, SpecialOffers, NotFound, Navbar],
-  imports: [BrowserModule, AppRoutingModule],
-  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
+  declarations: [
+    App,
+    Home,
+    Products,
+    Categories,
+    ProductDetails,
+    SpecialOffers,
+    NotFound,
+    Navbar,
+    Cart,
+    Checkout,
+    OrderConfirmation,
+  ],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideClientHydration(),
+    provideHttpClient(withFetch()),
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

@@ -12,65 +12,67 @@
               [ngClass]="{ 'selected': category === selectedCategory }"
               (click)="selectCategory(category)">
         {{ category | titlecase }}
-        <span class="count">{{ getCount(category) }}</span>
+       <span class="count">{{ counts[category] }}</span>
       </button>
     }
   </div>
 
   <div class="cat-message">
     @switch (selectedCategory) {
-      @case ('laptops') {
-        <p>💻 Explore our latest laptops for work, study and gaming.</p>
-      }
-      @case ('smartphones') {
-        <p>📱 Explore our latest electronic devices and smartphones.</p>
-      }
-      @case ('accessories') {
-        <p>🎧 Find accessories for your devices.</p>
-      }
-      @case ('gaming') {
-        <p>🎮 Discover gaming products.</p>
-      }
-      @case ('home appliances') {
-        <p>🏠 Explore home appliances.</p>
-      }
-      @default {
-        <p>Browse our products.</p>
-      }
-    }
+  @case ('laptops') {
+    <p>💻 Explore our latest laptops for work, study and gaming.</p>
+  }
+  @case ('smartphones') {
+    <p>📱 Discover the newest smartphones.</p>
+  }
+  @case ('tablets') {
+    <p>📲 Find the perfect tablet for work and fun.</p>
+  }
+  @case ('mobile-accessories') {
+    <p>🎧 Find headphones, smart watches and accessories for your devices.</p>
+  }
+  @default {
+    <p>Browse our electronics.</p>
+  }
+}
   </div>
 
   <h2 class="cat-title">
-    {{ selectedCategory | titlecase }}
-    <small>({{ filteredProducts.length }} products)</small>
-  </h2>
+  {{ selectedCategory | titlecase }}
+  <small>({{ products.length }} products)</small>
+</h2>
 
-  @if (filteredProducts.length === 0) {
-    <div class="empty">
-      <p>No products available in this category 😕</p>
-    </div>
-  } @else {
-    <div class="cat-grid">
-      @for (product of filteredProducts; track product.id) {
-        <div class="cat-card" [ngClass]="{ 'unavailable': !product.isAvailable }">
-          <img [src]="product.image" [alt]="product.name">
-          <h3>{{ product.name | titlecase }}</h3>
-          <p class="price">{{ product.price | currency:'JOD' }}</p>
+@if (isLoading) {
+  <p class="empty">Loading products... ⏳</p>
+} @else if (products.length === 0) {
+  <div class="empty">
+    <p>No products available in this category 😕</p>
+  </div>
+} @else {
+  <div class="cat-grid">
+    @for (product of products; track product.id) {
+      <div class="cat-card" [ngClass]="{ 'unavailable': product.stock === 0 }">
+        <img [src]="product.thumbnail" [alt]="product.title">
+        <h3>{{ product.title }}</h3>
+        @if (product.brand) {
+          <p class="brand">{{ product.brand }}</p>
+        }
+        <p class="price">{{ product.price | currency:'USD' }}</p>
 
-          @if (product.discount > 0) {
-            <span class="discount">-{{ product.discount | percent }}</span>
-          }
+        @if (product.discountPercentage > 0) {
+          <span class="discount">-{{ product.discountPercentage / 100 | percent }}</span>
+        }
 
-          @if (product.isAvailable) {
-            <span class="status available">Available</span>
-          } @else {
-            <span class="status out">Out of Stock</span>
-          }
+        @if (product.stock > 0) {
+          <span class="status available">In Stock</span>
+        } @else {
+          <span class="status out">Out of Stock</span>
+        }
 
-          <a class="btn" [routerLink]="['/product-details', product.id]">View Details</a>
-        </div>
-      }
-    </div>
-  }
+        <a class="btn" [routerLink]="['/product-details', product.id]">View Details</a>
+      </div>
+    }
+  </div>
+}
 
 </div>

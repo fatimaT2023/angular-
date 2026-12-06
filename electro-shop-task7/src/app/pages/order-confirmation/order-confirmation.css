@@ -1,0 +1,17 @@
+.confirm-page { max-width: 650px; margin: 50px auto; padding: 0 20px; }
+.confirm-box {
+  background: #fff; padding: 36px; border-radius: 16px; text-align: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+.icon { font-size: 3.5rem; }
+.subtitle { color: #64748b; }
+.order-id {
+  display: inline-block; background: #dcfce7; color: #15803d;
+  padding: 8px 18px; border-radius: 20px; margin: 12px 0 20px;
+}
+table { width: 100%; border-collapse: collapse; text-align: left; }
+td { padding: 10px 4px; border-bottom: 1px solid #e2e8f0; }
+td:last-child { text-align: right; }
+.total-row td { font-weight: 800; color: #16a34a; border-bottom: none; }
+.address { margin: 20px 0; }
+.btn { display: inline-block; background: #0f172a; color: #fff; padding: 11px 24px; border-radius: 8px; text-decoration: none; }

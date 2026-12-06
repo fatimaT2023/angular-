@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-navbar',
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
-export class Navbar {}
+export class Navbar {
+
+  constructor(public cartService: CartService) {}
+}

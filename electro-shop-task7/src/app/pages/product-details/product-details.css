@@ -118,3 +118,37 @@
     grid-template-columns: 1fr;
   }
 }
+.brand, .rating {
+  margin: 6px 0;
+}
+
+.rating {
+  color: #ca8a04;
+  font-weight: 600;
+}
+
+.specs-title {
+  margin: 24px 0 8px;
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.specs-table td:first-child {
+  color: #64748b;
+  width: 40%;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: #64748b;
+}
