@@ -29,3 +29,22 @@ export interface ProductsResponse {
   skip: number;
   limit: number;
 }
+// ===== Task 9 =====
+
+// البيانات اللي بنبعتها بالـ PUT لما نعدّل منتج
+export interface ProductUpdate {
+  title: string;
+  description: string;
+  price: number;
+  brand: string;
+  category: string;
+  stock: number;
+  discountPercentage: number;
+  thumbnail: string;
+}
+
+// الرد اللي بيرجع من DELETE
+export interface DeletedProduct extends Product {
+  isDeleted: boolean;
+  deletedOn: string;
+}

@@ -14,6 +14,8 @@ import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
 import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
 import { FormsModule } from '@angular/forms';
+import { ProductManagement } from './admin/pages/product-management/product-management';
+import { EditProduct } from './admin/pages/edit-product/edit-product';
 
 @NgModule({
   declarations: [
@@ -28,6 +30,8 @@ import { FormsModule } from '@angular/forms';
     Cart,
     Checkout,
     OrderConfirmation,
+    ProductManagement,
+    EditProduct,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [

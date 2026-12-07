@@ -10,6 +10,8 @@ import { NotFound } from './pages/not-found/not-found';
 import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
 import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
+import { ProductManagement } from './admin/pages/product-management/product-management';
+import { EditProduct } from './admin/pages/edit-product/edit-product';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -21,6 +23,8 @@ const routes: Routes = [
   { path: 'cart', component: Cart },   
  { path: 'checkout', component:   Checkout },
 { path: 'order-confirmation', component: OrderConfirmation },   
+  { path: 'admin/products', component: ProductManagement },          // Task 9
+  { path: 'admin/products/edit/:id', component: EditProduct },       // Task 9
   { path: '**', component: NotFound }       
 ];
 
